@@ -2,20 +2,29 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <!-- Configured for .NET 10-windows matching your environment -->
     <TargetFramework>net10.0-windows</TargetFramework>
     <Version>1.0.0</Version>
+    <ApplicationIcon>app_icon.ico</ApplicationIcon>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    
+    <!-- CRITICAL SINGLE-FILE COMPILATION BOUNDS -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    
+    <!-- FIXED: Forces native WebView2Loader.dll inside the main EXE -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
-   <!-- This references the WebView2 browser framework -->
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4078.44" />
   </ItemGroup>
 
-  <!-- This automatically copies your config.json to the output folder -->
   <ItemGroup>
+    <!-- Exclude config.json from being embedded inside the binary -->
     <None Update="config.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
