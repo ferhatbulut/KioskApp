@@ -1,0 +1,42 @@
+﻿<Window x:Class="KioskApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        xmlns:local="clr-namespace:KioskApp"
+        Title="Kiosk Browser" 
+        WindowStyle="None" 
+        WindowState="Normal" 
+        Topmost="True" 
+        ResizeMode="NoResize"
+        Background="Black"
+        Deactivated="Window_Deactivated"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        PreviewKeyDown="Window_PreviewKeyDown"> <!-- FIXED: Handled at global window level -->
+    
+    <Grid>
+        <!-- The Core Browser Layer Wrapped inside a Grid container -->
+        <Grid Name="WebViewContainer" Visibility="Visible">
+            <wv2:WebView2 Name="MyWebView" />
+        </Grid>
+
+        <!-- Hidden Password Dialog Box Overlay -->
+        <Grid Name="PasswordOverlay" Visibility="Collapsed" Background="#CC000000">
+            <Border Width="350" Height="180" Background="#F3F3F3" CornerRadius="8" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Kiosk Security Verification" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" Foreground="#333333"/>
+                    <TextBlock Text="Enter administrator password to exit:" FontSize="12" Margin="0,0,0,15" Foreground="#666666"/>
+                    
+                    <PasswordBox Name="TxtPassword" Height="30" VerticalContentAlignment="Center" KeyDown="TxtPassword_KeyDown" />
+                    
+                    <UniformGrid Columns="2" Margin="0,15,0,0">
+                        <Button Content="Cancel" Height="30" Margin="0,0,5,0" Click="CancelExit_Click"/>
+                        <Button Content="Submit" Height="30" Margin="5,0,0,0" Background="#007ACC" Foreground="White" Click="SubmitExit_Click"/>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,17 @@
+{
+  "RotationSpeedDefaultSeconds": 10,
+  "Websites": [
+    {
+      "Url": "https://wikipedia.org",
+      "DurationSeconds": 3
+    },
+    {
+      "Url": "https://nasa.gov",
+      "DurationSeconds": 3
+    },
+    {
+      "Url": "https://bbc.com",
+      "DurationSeconds": 5
+    }
+  ]
+}
